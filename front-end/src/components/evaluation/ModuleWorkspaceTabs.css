@@ -1,0 +1,10 @@
+.module-workspace-tabs { display: flex; align-items: center; gap: 4px; width: fit-content; margin-bottom: 24px; padding: 4px; background: #e9eef6; border: 1px solid #dbe3ef; border-radius: 11px; }
+.module-workspace-tab { min-height: 42px; display: inline-flex; align-items: center; gap: 8px; padding: 0 14px; color: #475569; border-radius: 8px; font-size: 13px; font-weight: 750; text-decoration: none; transition: color .18s ease, background-color .18s ease, box-shadow .18s ease; }
+.module-workspace-tab:hover { color: #1e40af; background: rgba(255,255,255,.65); }
+.module-workspace-tab.is-active { color: #1e40af; background: #fff; box-shadow: 0 1px 3px rgba(15,23,42,.12); }
+.module-workspace-tab svg { width: 17px; height: 17px; }
+.bg-slate-900 .module-workspace-tabs { background: #172033; border-color: #334155; }
+.bg-slate-900 .module-workspace-tab { color: #94a3b8; }
+.bg-slate-900 .module-workspace-tab:hover { color: #dbeafe; background: rgba(30,41,59,.9); }
+.bg-slate-900 .module-workspace-tab.is-active { color: #bfdbfe; background: #273449; box-shadow: none; }
+@media (max-width: 520px) { .module-workspace-tabs { width: 100%; } .module-workspace-tab { flex: 1; justify-content: center; } }

@@ -1,0 +1,33 @@
+{
+  "benchmark_id": "document-retrieval-known-january-2025-v1",
+  "description": "Real Supreme Court documents already present in the local retrieval collection.",
+  "court": "Supreme Court",
+  "year": 2025,
+  "month": "January",
+  "documents": [
+    {
+      "document_id": "22085927",
+      "title": "Goverdhan vs The State Of Chhattisgarh",
+      "decision_date": "2025-01-09",
+      "expected_file": "22085927_Goverdhan vs The State Of Chhattisgarh on 9 January, 2025.pdf"
+    },
+    {
+      "document_id": "82502670",
+      "title": "Krishnadatt Awasthy vs State Of M.P",
+      "decision_date": "2025-01-29",
+      "expected_file": "82502670_Krishnadatt Awasthy vs State Of M.P on 29 January, 2025.pdf"
+    },
+    {
+      "document_id": "101605278",
+      "title": "Mahabir vs The State Of Haryana",
+      "decision_date": "2025-01-29",
+      "expected_file": "101605278_Mahabir vs The State Of Haryana on 29 January, 2025.pdf"
+    },
+    {
+      "document_id": "117249167",
+      "title": "Independent Sugar Corporation Limited vs Girish Sriram Juneja",
+      "decision_date": "2025-01-29",
+      "expected_file": "117249167_Independent Sugar Corporation Limited vs Girish Sriram Juneja on 29 January, 2025.pdf"
+    }
+  ]
+}

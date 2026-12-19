@@ -1,0 +1,6 @@
+langgraph>=1.0,<2
+langgraph-checkpoint-sqlite>=3.0.1,<4
+langchain-openai>=1.0,<2
+pypdf>=5,<7
+# Retrieval reuses requests, beautifulsoup4, faiss-cpu and sentence-transformers
+# from the shared project requirements; do not reinstall Torch into this target.

@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Indian Kanoon — Judgement Downloader</title>
+  <meta name="description" content="Download court judgements from Indian Kanoon by year and month. Powered by MCP." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css?v=2" />
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('theme') === 'light') {
+      document.documentElement.classList.add('theme-light');
+    } else if (params.get('theme') === 'dark') {
+      document.documentElement.classList.add('theme-dark');
+    } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      document.documentElement.classList.add('theme-dark');
+    } else {
+      document.documentElement.classList.add('theme-light');
+    }
+  </script>
+</head>
+
+<body>
+
+  <!-- Animated background orbs -->
+  <div class="bg-orbs" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+
+
+  <!-- ───── MAIN LAYOUT ───── -->
+  <main class="app-layout">
+
+    <!-- LEFT PANEL — Controls -->
+    <aside class="panel panel-controls" id="controls-panel">
+      <div class="panel-bg-decorator" aria-hidden="true"></div>
+      <div class="panel-header">
+        <h2 class="panel-title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.35-4.35" />
+          </svg>
+          Search Parameters
+        </h2>
+      </div>
+
+      <form id="download-form" novalidate>
+
+        <!-- Year -->
+        <div class="form-group">
+          <label for="year-select" class="form-label">Year</label>
+          <div class="select-wrapper">
+            <select id="year-select" name="year" class="form-select" required>
+              {% for y in range(2026, 1999, -1) %}
+              <option value="{{ y }}" {% if y==2025 %}selected{% endif %}>{{ y }}</option>
+              {% endfor %}
+            </select>
+            <svg class="select-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- Month -->
+        <div class="form-group">
+          <label for="month-select" class="form-label">Month</label>
+          <div class="select-wrapper">
+            <select id="month-select" name="month" class="form-select" required>
+              {% for m in months %}
+              <option value="{{ m }}">{{ m }}</option>
+              {% endfor %}
+            </select>
+            <svg class="select-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- Total Count Display -->
+        <div class="form-group">
+          <label class="form-label">Available Judgements</label>
+
+          <div class="select-wrapper">
+            <div id="total-count-value" class="form-select"
+              style="cursor: default; display: flex; align-items: center; min-height: 44px;">
+              Fetching...
+            </div>
+
+            <svg class="select-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2">
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- Court -->
+        <div class="form-group">
+          <label for="court-select" class="form-label">Court</label>
+          <div class="select-wrapper">
+            <select id="court-select" name="court" class="form-select">
+              {% for c in courts %}
+              <option value="{{ c }}" {% if c=='Supreme Court' %}selected{% endif %}>{{ c }}</option>
+              {% endfor %}
+            </select>
+            <svg class="select-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- Max Count -->
+        <div class="form-group">
+          <label for="max-count" class="form-label">
+            Max New Judgements
+            <span class="label-hint" id="max-count-display">50</span>
+          </label>
+          <input type="range" id="max-count" name="max_count" class="form-range" min="1" max="500" step="1"
+            value="50" />
+          <div class="range-labels">
+            <span>1</span><span id="max-count-label">500</span>
+          </div>
+        </div>
+
+        <!-- File Format Toggle -->
+        <div class="form-group">
+          <label class="form-label">Output Format</label>
+          <div class="toggle-group" role="group" aria-label="Output format">
+            <button type="button" class="toggle-btn active" id="btn-pdf" data-format="pdf">
+              📄 PDF
+            </button>
+            <button type="button" class="toggle-btn" id="btn-html" data-format="html">
+              🌐 HTML
+            </button>
+          </div>
+          <p class="format-note" id="format-note">Clean PDF generation is built in; wkhtmltopdf is optional.</p>
+        </div>
+
+        <!-- Submit -->
+        <button type="submit" class="btn-download" id="download-btn" disabled>
+          <span class="btn-icon">⬇</span>
+          <span class="btn-text">Start Download</span>
+        </button>
+
+        <button type="button" class="btn-cancel" id="cancel-btn" style="display:none">
+          <span>✕ Cancel</span>
+        </button>
+
+      </form>
+
+      <!-- Save location info -->
+      <div class="save-info">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          aria-hidden="true">
+          <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
+        </svg>
+        Saves to: <code>{{ downloads_dir }}\{court}\{year}\{month}\</code>
+      </div>
+
+      <!-- Open folder button -->
+      <button class="btn-open-folder" id="open-folder-btn" title="Open downloads folder">
+        📂 Open Downloads Folder
+      </button>
+
+    </aside>
+
+    <!-- RIGHT PANEL — Progress & Results -->
+    <section class="panel panel-results" aria-live="polite">
+      <div class="panel-bg-decorator" aria-hidden="true"></div>
+
+      <!-- Status Bar -->
+      <div class="status-bar" id="status-bar">
+        <div class="status-icon" id="status-icon" aria-hidden="true">🔍</div>
+        <div class="status-content">
+          <div class="status-title" id="status-title">Ready to Download</div>
+          <div class="status-sub" id="status-sub">Select year, month, and court — then click Start Download.</div>
+        </div>
+        <div class="status-count" id="status-count" style="display:none">
+          <span id="count-done">0</span>/<span id="count-total">0</span>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="progress-wrap" id="progress-wrap" style="display:none" role="progressbar" aria-valuemin="0"
+        aria-valuemax="100" aria-valuenow="0">
+        <div class="progress-bar-track">
+          <div class="progress-bar-fill" id="progress-fill"></div>
+        </div>
+        <span class="progress-pct" id="progress-pct">0%</span>
+      </div>
+
+      <!-- Current file being downloaded -->
+      <div class="current-file" id="current-file" style="display:none">
+        <div class="spinner" aria-hidden="true"></div>
+        <span id="current-file-name">Fetching...</span>
+      </div>
+
+      <!-- Results list header -->
+      <div class="results-header" id="results-header" style="display:none; flex-direction: column; align-items: stretch; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--border); flex-shrink: 0;">
+        <div style="display: flex; align-items: center; justify-content: space-between;">
+          <h3 class="results-title">Downloaded Files</h3>
+          <div class="results-meta">
+            <span class="tag tag-success" id="tag-success">0 processed</span>
+            <span class="tag tag-error" id="tag-error" style="display:none">0 failed</span>
+          </div>
+        </div>
+
+        <div id="download-summary" class="file-card" style="display: none; padding: 16px 24px; width: max-content; margin-bottom: 24px; background: rgba(255, 255, 255, 0.02);">
+          <div style="display: grid; grid-template-columns: auto 130px auto auto; align-items: center; gap: 12px 16px; font-weight: 500; font-size: 14px;">
+            
+            <!-- Row 1 -->
+            <div style="color: #63b3ed; display: flex;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+            </div>
+            <div style="color: var(--text-secondary);">Total Available</div>
+            <div style="color: var(--text-secondary);">:</div>
+            <div id="summary-total" style="color: #63b3ed; font-family: 'JetBrains Mono', monospace; font-weight: 600;">0</div>
+
+            <!-- Row 2 -->
+            <div style="color: #68d391; display: flex;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="8 12 12 16 16 12"></polyline><line x1="12" y1="8" x2="12" y2="16"></line></svg>
+            </div>
+            <div style="color: var(--text-secondary);">Downloaded</div>
+            <div style="color: var(--text-secondary);">:</div>
+            <div id="summary-downloaded" style="color: #68d391; font-family: 'JetBrains Mono', monospace; font-weight: 600;">0</div>
+
+            <!-- Row 3 -->
+            <div style="color: #f6ad55; display: flex;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 4 15 12 5 20 5 4"></polygon><line x1="19" y1="5" x2="19" y2="19"></line></svg>
+            </div>
+            <div style="color: var(--text-secondary);">Skipped File</div>
+            <div style="color: var(--text-secondary);">:</div>
+            <div style="color: #f6ad55; font-family: 'JetBrains Mono', monospace; font-weight: 600;"><span id="summary-skipped">0</span> <span style="font-size: 13px; font-family: 'Inter', sans-serif;">(Already Exists)</span></div>
+
+            <!-- Row 4: Indexed in KB -->
+            <div style="color: #48bb78; display: flex;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+            </div>
+            <div style="color: var(--text-secondary);">Indexed in KB</div>
+            <div style="color: var(--text-secondary);">:</div>
+            <div id="summary-indexed" style="color: #48bb78; font-family: 'JetBrains Mono', monospace; font-weight: 600;">0</div>
+
+            <!-- Row 5: Skipped (Duplicate in KB) -->
+            <div style="color: #ecc94b; display: flex;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line></svg>
+            </div>
+            <div style="color: var(--text-secondary);">Skipped in KB</div>
+            <div style="color: var(--text-secondary);">:</div>
+            <div style="color: #ecc94b; font-family: 'JetBrains Mono', monospace; font-weight: 600;"><span id="summary-skipped-kb">0</span> <span style="font-size: 13px; font-family: 'Inter', sans-serif;">(Duplicate)</span></div>
+
+            <!-- Row 6: Failed Indexing -->
+            <div style="color: #f56565; display: flex;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>
+            </div>
+            <div style="color: var(--text-secondary);">Failed Indexing</div>
+            <div style="color: var(--text-secondary);">:</div>
+            <div id="summary-failed-kb" style="color: #f56565; font-family: 'JetBrains Mono', monospace; font-weight: 600;">0</div>
+
+            <!-- Row 7: HTML Not Indexed -->
+            <div style="color: #a0aec0; display: flex;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+            </div>
+            <div style="color: var(--text-secondary);">Not Indexed (HTML)</div>
+            <div style="color: var(--text-secondary);">:</div>
+            <div id="summary-html-not-indexed" style="color: #a0aec0; font-family: 'JetBrains Mono', monospace; font-weight: 600;">0</div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Scrollable file list -->
+      <div class="file-list" id="file-list" role="list">
+        <!-- Empty state -->
+        <div class="empty-state" id="empty-state">
+          <div class="empty-icon" aria-hidden="true">📚</div>
+          <h3>No downloads yet</h3>
+          <p>Choose your filters and click <strong>Start Download</strong> to begin fetching judgements.</p>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <section class="history-panel" aria-labelledby="history-title">
+    <div class="history-heading">
+      <div>
+        <h2 id="history-title">Retrieved Documents</h2>
+        <p>Previously downloaded judgments, stored on this system.</p>
+      </div>
+      <div class="history-tools">
+        <input id="history-search" type="search" placeholder="Search retrieved documents..." aria-label="Search retrieved documents" />
+        <button id="history-refresh" type="button">Refresh</button>
+      </div>
+    </div>
+    <div id="history-list" class="history-list" aria-live="polite">
+      <div class="history-empty">Loading retrieved documents...</div>
+    </div>
+  </section>
+
+  <!-- ───── TOAST NOTIFICATION ───── -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="/static/app.js?v=4"></script>
+</body>
+
+</html>

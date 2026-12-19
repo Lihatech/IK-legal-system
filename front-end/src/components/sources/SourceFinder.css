@@ -1,0 +1,28 @@
+.source-finder { padding:20px; margin:0 0 24px; border:1px solid #dbe3ef; border-radius:14px; background:#fff; color:#172554; }
+.source-finder h2 { margin:0 0 8px; font-size:20px; font-weight:700; }
+.source-finder > p { margin:8px 0 16px; font-size:14px; line-height:1.6; }
+.source-finder form { display:flex; align-items:end; gap:12px; flex-wrap:wrap; }
+.source-finder label { flex:1 1 280px; display:grid; gap:6px; font-size:14px; font-weight:600; }
+.source-finder input { min-height:44px; width:100%; border:1px solid #cbd5e1; border-radius:8px; padding:10px 12px; color:inherit; background:transparent; }
+.source-finder button { min-height:44px; padding:10px 16px; border:0; border-radius:8px; background:#4338ca; color:#fff; font:inherit; cursor:pointer; }
+.source-finder button:disabled { opacity:.6; cursor:wait; }
+.source-finder :focus-visible { outline:3px solid #93c5fd; outline-offset:2px; }
+.source-trail { margin:16px 0; font-size:14px; line-height:1.6; }
+.source-trail summary { cursor:pointer; font-weight:600; }
+.source-trail ol { margin:12px 0; padding-left:24px; }
+.source-trail li { margin-bottom:12px; }
+.source-trail p { margin:4px 0; overflow-wrap:anywhere; }
+.source-trail a,.source-actions a { color:#4338ca; text-decoration:underline; }
+.source-found { border:1px solid #dbe3ef; border-radius:10px; margin-top:12px; padding:16px; }
+.source-found > small { display:block; margin:6px 0; }
+.source-found > p { font-size:14px; line-height:1.6; max-height:150px; overflow:auto; white-space:pre-wrap; }
+.source-actions { display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin-top:12px; font-size:14px; }
+.source-error { color:#b91c1c; }
+.source-busy { display:flex; align-items:center; gap:8px; }
+.source-spinner { width:16px; height:16px; border:2px solid currentColor; border-right-color:transparent; border-radius:50%; animation:source-spin .8s linear infinite; flex-shrink:0; }
+@keyframes source-spin { to { transform:rotate(360deg); } }
+.source-finder.is-dark { color:#e2e8f0; background:#1e293b; border-color:#475569; }
+.source-finder.is-dark .source-found,.source-finder.is-dark input { border-color:#64748b; }
+.source-finder.is-dark a { color:#a5b4fc; }
+.source-finder.is-dark .source-error { color:#fca5a5; }
+@media(prefers-reduced-motion:reduce) { .source-spinner { animation:none; } }

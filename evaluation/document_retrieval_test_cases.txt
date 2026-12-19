@@ -1,0 +1,197 @@
+DOCUMENT RETRIEVAL EVALUATION - TEST CASES
+Prepared for the Indian Kanoon judgement downloader
+
+PURPOSE
+These tests evaluate document acquisition, not ranked chunk retrieval and not generated answers.
+The module accepts Year, Month, Court, Max New Judgements, and Output Format.
+
+METRICS RECORDED AUTOMATICALLY
+- Download success rate = downloaded / attempted
+- Document coverage = downloaded / expected documents in the fetched batch
+- Duplicate / cached-file rate = cached / downloaded
+- Text extraction success = parsed / parse attempts
+- Metadata completeness = populated id, title, court, and date fields / expected metadata fields
+
+IMPORTANT
+- Wait for background indexing to finish before evaluating text extraction success.
+- Do not delete the January 2025 PDFs; they are the known-document verification set.
+- A cached duplicate is not a download failure. It is intentionally measured separately.
+- HTML files are not sent to the PDF text indexer, so text extraction is not applicable to the HTML test.
+
+
+TEST DR-01 - KNOWN LOCAL DOCUMENT VERIFICATION
+
+Goal:
+Confirm that the retrieval history exposes the real documents already available to the platform.
+
+Steps:
+1. Open Document Retrieval.
+2. In Retrieved Documents, search each document ID listed in document_retrieval_known_documents.json.
+3. Open each PDF.
+4. Confirm that the filename, title, court, month, year, and document ID match the manifest.
+
+Expected:
+- All four PDFs are listed and open successfully.
+- Court is Supreme Court.
+- Year is 2025 and month is January.
+- No file is counted twice merely because an HTML copy also exists.
+
+Use for metrics:
+No. This is a provenance and history-integrity check.
+
+
+TEST DR-02 - FRESH SUPREME COURT PDF BATCH
+
+Input:
+- Year: 2025
+- Month: February
+- Court: Supreme Court
+- Max New Judgements: 5
+- Output Format: PDF
+
+Steps:
+1. Start the download once.
+2. Allow the download task to finish.
+3. Wait until background indexing has finished for every newly downloaded PDF.
+4. Open Evaluation > Document acquisition.
+5. Sync workspace outputs and select this batch.
+
+Expected:
+- The system attempts no more than five documents.
+- Every returned item is a Supreme Court judgment dated in February 2025.
+- Successful files are PDFs and can be opened.
+- Each record contains id, title, court, and date.
+- Each newly downloaded PDF reaches INDEXED or records an explicit parsing failure.
+
+Metrics to calculate:
+- Download success rate
+- Document coverage
+- Duplicate / cached-file rate
+- Text extraction success
+- Metadata completeness
+
+
+TEST DR-03 - EXACT REPEAT / CACHE TEST
+
+Precondition:
+Complete DR-02 first without changing or deleting its files.
+
+Input:
+- Use exactly the same values as DR-02.
+
+Steps:
+1. Run the batch again.
+2. Wait for completion.
+3. Sync the new acquisition record in Evaluation.
+
+Expected:
+- Previously downloaded files are marked as cached/skipped.
+- Cached files are not downloaded or indexed again.
+- Download success remains separate from the cached-file rate.
+- If all five source results are unchanged, duplicate / cached-file rate should be 100%.
+- Text extraction may be unavailable for this run because cached PDFs are deliberately not re-indexed.
+
+Metrics to calculate:
+- Download success rate
+- Document coverage
+- Duplicate / cached-file rate
+- Metadata completeness
+
+Do not use for this run:
+- Text extraction success, unless at least one file has a completed parse attempt.
+
+
+TEST DR-04 - COURT FILTER ISOLATION
+
+Input:
+- Year: 2025
+- Month: February
+- Court: Delhi High Court
+- Max New Judgements: 5
+- Output Format: PDF
+
+Steps:
+1. Start the download.
+2. Wait for download and background indexing to finish.
+3. Inspect all returned records before syncing the run.
+
+Expected:
+- Every returned record belongs to the Delhi High Court.
+- Every returned judgment is dated in February 2025.
+- The files are stored under the Delhi High Court / 2025 / February folder.
+- Each record contains id, title, court, and date.
+
+Metrics to calculate:
+- All five document-acquisition metrics
+
+Manual check to record in notes:
+- Number of records with the wrong court
+- Number of records outside the requested month
+
+
+TEST DR-05 - HTML ACQUISITION BEHAVIOUR
+
+Input:
+- Year: 2025
+- Month: February
+- Court: Supreme Court
+- Max New Judgements: 2
+- Output Format: HTML
+
+Steps:
+1. Start the download.
+2. Wait for completion.
+3. Confirm that returned files open as HTML.
+
+Expected:
+- Download and metadata counters are recorded.
+- Files are marked NOT_INDEXED_HTML.
+- The system does not claim PDF parsing or indexing success.
+
+Metrics to calculate:
+- Download success rate
+- Document coverage
+- Duplicate / cached-file rate
+- Metadata completeness
+
+Do not use for this run:
+- Text extraction success
+
+
+TEST DR-06 - SMALL-BATCH BOUNDARY
+
+Input:
+- Year: 2025
+- Month: February
+- Court: Supreme Court
+- Max New Judgements: 1
+- Output Format: PDF
+
+Expected:
+- At most one result is attempted and returned.
+- No counter exceeds its denominator.
+- The record remains valid when the batch contains only one document.
+
+Metrics to calculate:
+- All available document-acquisition metrics
+
+
+RECOMMENDED EXECUTION ORDER
+1. DR-01: verify the existing real documents.
+2. DR-02: create the fresh acquisition baseline.
+3. DR-03: verify cache and duplicate handling.
+4. DR-04: verify a different court filter.
+5. DR-05: verify honest HTML/indexing behavior.
+6. DR-06: verify the minimum batch size.
+
+
+PASS CRITERIA FOR THE PILOT
+- Download success rate: 100%, unless the source records a genuine external failure
+- Document coverage: 100% of the fetched batch
+- Metadata completeness: 100%
+- Text extraction success: 100% for completed, newly downloaded PDF parse attempts
+- Wrong-court results: 0
+- Wrong-month results: 0
+- Exact-repeat cached-file rate: 100% when the source result set is unchanged
+
+These are engineering acceptance targets for the pilot, not claims about the completeness of Indian Kanoon's entire collection.

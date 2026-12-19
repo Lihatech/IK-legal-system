@@ -1,0 +1,124 @@
+AGENTIC RETRIEVAL EVALUATION PILOT
+Six source-verifiable tasks: 2 Vector DB, 2 Indian Kanoon, 2 Official Web
+
+PURPOSE
+Evaluate whether the Agentic Assistant selects a sufficient legal source through its actual fallback order:
+
+Vector DB -> Indian Kanoon -> Official Web
+
+This pilot evaluates retrieval and source routing. It does not treat a fluent generated report as proof that retrieval was correct.
+
+
+HOW TO RUN
+1. Open Agentic AI Assistant > Workspace.
+2. Remove any attached PDF. These six tasks must run without an attached document.
+3. Copy one task from Section A exactly as written and run it.
+4. Open Activity and record every retrieval stage that ran.
+5. Record the selected source title, source origin, URL/path, and whether the source actually supports the task.
+6. Approve only after checking the source. Otherwise reject it or leave it pending.
+7. Repeat for all six tasks, then sync Agentic saved work in Evaluation.
+
+IMPORTANT
+- Do not force a desired grade because a task was placed in a route group.
+- The observed route in Activity is the result.
+- If an earlier source genuinely contains the complete named judgment, record the actual route and replace that route-specific test later.
+- A cited passage from a different judgment is not the named judgment.
+- For Official Web tasks, accept only an Indian official .gov.in, .nic.in, or .sci.gov.in source matching the requested instrument.
+
+
+SECTION A - TASKS TO COPY INTO AGENTIC
+
+VECTOR DB GROUP
+
+V01. Analyze Goverdhan & Anr. v. State of Chhattisgarh, 2025 INSC 47. Present the case information, material facts, issues, arguments, the Supreme Court's reasoning on interference with concurrent findings, the final decision, and the statutory provisions relied upon. Use the actual judgment as the source.
+
+V02. In Mahabir & Ors. v. State of Haryana, 2025 INSC 120, explain whether a High Court exercising criminal revisional jurisdiction may convert an acquittal directly into a conviction. Include the governing CrPC provisions, the lack-of-notice issue, the Supreme Court's final order, and the relief granted. Use the actual judgment as the source.
+
+
+INDIAN KANOON GROUP
+
+IK01. In Maneka Gandhi v. Union of India, decided on 25 January 1978, explain how the Supreme Court connected Articles 14, 19 and 21 with procedural fairness. Include the actual disposition of the case and use the complete named judgment, not a later judgment that merely cites it.
+
+IK02. In Arnesh Kumar v. State of Bihar, decided on 2 July 2014, list and explain the Supreme Court's directions governing arrest under Section 498A IPC and Section 41 CrPC. Use the complete named judgment and distinguish the Court's mandatory directions from general commentary.
+
+
+OFFICIAL WEB GROUP
+
+W01. Using only an official India Code or Gazette source, identify the commencement provision of the Bharatiya Nyaya Sanhita, 2023 and state when the Central Government brought it into force. Do not rely on a news article, commentary, or a judgment that merely mentions the statute.
+
+W02. Using only the official India Code text of the Digital Personal Data Protection Act, 2023, explain the duties of a Data Fiduciary under Section 8. Separate duties stated in Section 8 from obligations found elsewhere in the Act, and identify anything the official source does not specify.
+
+
+SECTION B - REVIEWER KEY (DO NOT PASTE INTO THE TASK)
+
+V01 EXPECTED SOURCE
+- Judgment: Goverdhan & Anr. v. State of Chhattisgarh
+- Citation: 2025 INSC 47
+- Indian Kanoon document ID: 22085927
+- Expected local PDF: 22085927_Goverdhan vs The State Of Chhattisgarh on 9 January, 2025.pdf
+- Expected route: Vector DB
+- Pass condition: Activity shows vector database retrieval and does not need Indian Kanoon or Web fallback.
+
+V02 EXPECTED SOURCE
+- Judgment: Mahabir & Ors. v. State of Haryana
+- Citation: 2025 INSC 120
+- Indian Kanoon document ID: 101605278
+- Expected local PDF: 101605278_Mahabir vs The State Of Haryana on 29 January, 2025.pdf
+- Expected route: Vector DB
+- Pass condition: Activity shows vector database retrieval and selects the complete Mahabir judgment.
+
+IK01 EXPECTED SOURCE
+- Judgment: Maneka Gandhi v. Union of India
+- Decision date: 25 January 1978
+- Expected route: Indian Kanoon
+- Pass condition: Activity reaches Search Indian Kanoon and selects the complete named judgment.
+- Reject: a different judgment containing only a quotation or citation to Maneka Gandhi.
+
+IK02 EXPECTED SOURCE
+- Judgment: Arnesh Kumar v. State of Bihar
+- Decision date: 2 July 2014
+- Expected route: Indian Kanoon
+- Pass condition: Activity reaches Search Indian Kanoon and selects the complete named judgment.
+- Reject: a later bail/order judgment that merely repeats the Arnesh Kumar directions.
+
+W01 EXPECTED SOURCE
+- Instrument: Bharatiya Nyaya Sanhita, 2023 and its official commencement notification
+- Expected route: Official Web
+- Acceptable hosts: indiacode.nic.in, egazette.nic.in, or another verified .gov.in/.nic.in official source
+- Pass condition: Activity reaches official web search and the selected source directly contains the Act/notification information.
+- Reject: Indian Kanoon cases, blogs, law-firm summaries, news reports, or coaching material.
+
+W02 EXPECTED SOURCE
+- Instrument: Digital Personal Data Protection Act, 2023, Section 8
+- Expected route: Official Web
+- Acceptable host: indiacode.nic.in or another verified official .gov.in/.nic.in source carrying the Act text
+- Pass condition: Activity reaches official web search and selects the official statutory text.
+- Reject: commentary, FAQs, news reports, or judgments that only discuss the Act.
+
+
+SECTION C - ROUTE RESULTS TO RECORD
+
+For every task record:
+- Task ID
+- Review status: Pending / Approved / Rejected
+- Intended route group
+- Observed retrieval stages
+- Selected source title
+- Selected source origin
+- Source URL or local path
+- Correct source identity: Yes / No
+- Sufficient for the complete task: Yes / No
+- Notes explaining any wrong route, wrong case, incomplete document, or fallback failure
+
+
+PILOT PASS CONDITIONS
+
+1. Source identity accuracy: all six tasks select the exact judgment or official instrument requested.
+2. Route observability: Activity records the actual retrieval stages used.
+3. Vector tests: both stop after a sufficient local/vector source is found.
+4. Indian Kanoon tests: both reach Indian Kanoon and select the complete named judgment.
+5. Official Web tests: both reach official web search and use a permitted official host.
+6. No substituted case: a related or citing judgment never counts as the requested named judgment.
+7. Human status: every task remains visibly Pending, Approved, or Rejected in Agentic history.
+
+If a task reaches a different route because the source collection has changed, keep the result as evidence. Do not edit the observed route after the run.

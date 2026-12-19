@@ -1,0 +1,84 @@
+RETRIEVAL EVALUATION PILOT - SUPREME COURT JUDGMENTS
+Prepared from three real PDFs in the current document collection
+
+HOW TO USE
+1. Copy only the questions in Section A into the appropriate search or QA module.
+2. Ask and save each question separately.
+3. Open Evaluation > Reviewed benchmarks and select the saved questions.
+4. Use Section B only while reviewing evidence. Do not paste the expected source into the question.
+5. Grade retrieved documents or chunks: 0 = irrelevant, 1 = marginal, 2 = relevant, 3 = highly relevant.
+
+
+SECTION A - QUESTIONS TO ASK
+
+Q01. When should the Supreme Court interfere with concurrent findings of fact in a criminal appeal under Article 136 of the Constitution?
+
+Q02. Can the testimony of a victim's close relative be rejected merely because the witness is related to the victim? What test should a court apply to such evidence?
+
+Q03. Does the acquittal of one co-accused automatically require the acquittal of the remaining accused on the ground of parity when the quality of evidence against them differs?
+
+Q04. In what circumstances can a murder conviction under Section 302 IPC be altered to culpable homicide under Part I of Section 304 IPC when the victim dies several days after an assault?
+
+Q05. How should a court balance the rule against bias with the right to a fair hearing when appointments are challenged because selected candidates are related to members of a selection committee?
+
+Q06. Can an administrative authority cancel selected candidates' appointments without notice by treating a hearing as a useless formality?
+
+Q07. Can a failure to provide a hearing at the original administrative stage ordinarily be cured by a hearing before an appellate or revisional authority?
+
+Q08. When appointments were made decades earlier and appointees continued working under interim orders, why might remanding the matter for a fresh inquiry be inappropriate?
+
+Q09. Can a High Court exercising criminal revisional jurisdiction convert a trial court's acquittal directly into a conviction?
+
+Q10. What is the legal effect of deciding a criminal revision against acquitted persons without serving them or giving them an opportunity to be represented by counsel?
+
+Q11. Is the victim's statutory right of appeal introduced by the 2009 proviso to Section 372 CrPC retrospective in operation?
+
+Q12. Can a police statement recorded under Section 161 CrPC be treated as substantive evidence when a prosecution witness turns hostile?
+
+Q13. What limitations apply when a criminal court uses a witness's police statement under Sections 161 and 162 CrPC to contradict testimony given at trial?
+
+Q14. What remedy may the Supreme Court grant when acquitted persons are later convicted in revision without notice and suffer unlawful incarceration?
+
+Q15. What duties does a Public Prosecutor have when cross-examining a prosecution witness who has turned hostile?
+
+
+SECTION B - REVIEWER KEY (DO NOT PASTE INTO THE SEARCH)
+
+Q01-Q04 expected judgment:
+Goverdhan & Anr. v. State of Chhattisgarh, 2025 INSC 47
+Document ID: 22085927
+
+- Q01: Strong support begins on PDF pages 1-2.
+- Q02: Strong support appears around PDF pages 26-29, particularly the discussion of related and interested witnesses.
+- Q03: Strong support appears on PDF page 28, where the Court distinguishes the evidence against Chintaram from the evidence against the appellants.
+- Q04: Strong support appears on PDF pages 29-30. The Court changed the conviction from Section 302 IPC to Part I of Section 304 IPC and considered the sentence already undergone.
+
+Q05-Q08 expected judgment:
+Krishnadatt Awasthy v. State of M.P. & Ors., 2025 INSC 126
+Document ID: 82502670
+
+- Q05: Strong support appears on PDF pages 1-4 and 17, concerning the rule against bias and audi alteram partem.
+- Q06: Strong support appears on PDF pages 11-15. The case involved total denial of notice to identified selected candidates.
+- Q07: Strong support appears on PDF pages 15-17. The Court states that an initial defect generally cannot be cured at the appellate stage.
+- Q08: Strong support appears on PDF pages 17-18. The selection was from 1998, the appellants had served for more than twenty-five years, and one had superannuated.
+
+Q09-Q15 expected judgment:
+Mahabir & Ors. v. State of Haryana, 2025 INSC 120
+Document ID: 101605278
+
+- Q09: Strong support appears on PDF pages 1-2 and 6-8. Section 401(3) CrPC bars conversion of acquittal into conviction in revision.
+- Q10: Strong support appears on PDF pages 2-5 and 9. The appellants were not served before the High Court proceeded against them.
+- Q11: Strong support appears on PDF pages 9-13. The Court held that the right created by the 2009 proviso to Section 372 CrPC is prospective.
+- Q12-Q13: Strong support appears on PDF pages 13-16. Statements under Section 161 CrPC are not substantive evidence and have limited use under Section 162 CrPC.
+- Q14: Strong support appears on PDF pages 16-20. The Court set aside the High Court judgment and awarded compensation of Rs. 5,00,000 to each appellant.
+- Q15: Strong support appears on PDF pages 14-16. The judgment discusses the prosecutor's duty to conduct a detailed cross-examination of a hostile witness.
+
+
+PILOT DESIGN NOTES
+
+- Q01, Q02, Q05, Q06, Q07, Q09, Q11 and Q12 test retrieval of legal principles.
+- Q03, Q04, Q08, Q10 and Q14 test retrieval of case-specific reasoning and outcomes.
+- Q13 and Q15 test whether the system can retrieve a closely related passage without confusing it with the broader issue.
+- Start with these 15 questions. Review the returned pool before adding more questions.
+- A relevant result must help answer the exact question. A document is not relevant merely because it mentions the same statutory provision.
+- Keep the corpus and chunking fixed while comparing retrieval configurations.
